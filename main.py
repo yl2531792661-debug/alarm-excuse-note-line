@@ -11,12 +11,15 @@ Winner: angle 1. The excuse-note framing, the rang-twice/snoozed-once evidence, 
 import os
 from pathlib import Path
 
+# Final line; rang twice, snoozed once is the clock's evidence.
 ENTRY = 'Dear boss, I rang twice, snoozed once, and watched him negotiate like a hostage — at some point a clock has to respect the deal.'
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
     assert "\n" not in ENTRY, "entry must be one line"
+    # Revised after running it: the note must stay in the clock's voice.
+    assert ENTRY.startswith("Dear boss, I rang"), "entry must be the clock's note"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
